@@ -561,6 +561,8 @@
     const btn = $("#install-btn"), sheet = $("#ios-sheet");
     const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
     if (standalone) return;
+    const mobile = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (!mobile) $("#install-hint").hidden = false;
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     let deferred = null;
 
