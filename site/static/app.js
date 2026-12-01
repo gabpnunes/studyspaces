@@ -556,8 +556,41 @@
     };
   }
 
+  function initInstall() {
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+    const btn = $("#install-btn"), sheet = $("#ios-sheet");
+    const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    if (standalone) return;
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    let deferred = null;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferred = e;
+      btn.hidden = false;
+    });
+    window.addEventListener("appinstalled", () => { btn.hidden = true; deferred = null; });
+
+    if (ios) btn.hidden = false;
+    btn.onclick = async () => {
+      if (deferred) {
+        deferred.prompt();
+        const { outcome } = await deferred.userChoice;
+        if (outcome === "accepted") btn.hidden = true;
+        deferred = null;
+      } else if (ios) {
+        sheet.hidden = false;
+      }
+    };
+    const close = () => { sheet.hidden = true; };
+    $("#ios-sheet-close").onclick = close;
+    sheet.onclick = (e) => { if (e.target === sheet) close(); };
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  }
+
   function init() {
     initTheme();
+    initInstall();
     renderFaq();
     $("#grid").innerHTML = Array.from({ length: 6 }, () => '<div class="skeleton"></div>').join("");
     $("#sort").value = state.filter.sort;
