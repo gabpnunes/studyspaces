@@ -1,0 +1,5 @@
+site/stats.json
+site/history.json
+__pycache__/
+.DS_Store
+file.txt
