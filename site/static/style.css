@@ -228,6 +228,7 @@ select { height: 38px; border-radius: 10px; border: 1px solid var(--line); backg
 .tooltip .tt-row { display: flex; align-items: center; gap: 6px; }
 .tooltip .tt-muted { opacity: .7; font-size: 12px; }
 .chart-foot { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.chart-foot .stale { color: var(--crimson); font-weight: 600; }
 
 .section-head { margin: 72px 0 20px; }
 .section-head h2 { font-size: clamp(28px, 4vw, 38px); }

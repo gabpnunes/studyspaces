@@ -344,6 +344,17 @@
     $("#trend-foot").textContent = since
       ? `Collecting since ${new Date(since + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. Up to ${days} day${days === 1 ? "" : "s"} of readings per hour for this selection. Hover or tap a bar for details.`
       : "No readings yet. This chart fills in over time as readings come in.";
+
+    const last = state.history.length ? new Date(state.history[state.history.length - 1].t) : null;
+    if (last) {
+      const mins = Math.round((Date.now() - last) / 60000);
+      const ago = mins < 1 ? "just now" : mins < 60 ? `${mins} min ago` : `${Math.floor(mins / 60)} h ${mins % 60} min ago`;
+      const stale = mins > 45 && state.spaces.some((s) => hoursStatus(s).open);
+      const span = document.createElement("span");
+      span.className = stale ? "stale" : "fresh";
+      span.textContent = ` Last reading saved ${fmtTime(last)} (${ago})${stale ? ", readings look delayed." : "."}`;
+      $("#trend-foot").append(span);
+    }
   }
 
   function renderCards() {
