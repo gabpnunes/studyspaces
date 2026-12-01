@@ -12,6 +12,53 @@
 
   const COORD_FIX = { "19": [52.3627, 4.9157] };
 
+  const EXTRA_SPACES = [
+    {
+      id: "pple", locId: "pple",
+      name: "PPLE College", wing: "Building P (REC P)",
+      campus: "Roeterseiland Campus", campusId: 2,
+      address: ["Plantage Muidergracht 24", "1018 TV Amsterdam"],
+      lat: 52.3644, lng: 4.9141,
+      img: "https://cdn.sanity.io/images/0ope76lk/production/224e7dabd5e2151d6cb50abb9b80bfcf0309741f-1920x1280.jpg",
+      url: "https://www.uva.nl/en/shared-content/locaties/en/roeterseiland/rec-p--euclides.html",
+      remarks: "Floors -1 and 4 are for PPLE students only. The rest of the building is open to UvA students with a UvA pass. No live seat count for this building.",
+      weekly: { 1: ["08:00", "22:00"], 2: ["08:00", "22:00"], 3: ["08:00", "22:00"], 4: ["08:00", "22:00"], 5: ["08:00", "20:00"] },
+    },
+  ];
+
+  function amsOffset(isoDate) {
+    const name = new Intl.DateTimeFormat("en-US", { timeZone: TZ, timeZoneName: "longOffset" })
+      .formatToParts(new Date(isoDate + "T12:00:00Z")).find((p) => p.type === "timeZoneName").value;
+    return name === "GMT" ? "+00:00" : name.replace("GMT", "");
+  }
+
+  function weeklyHours(weekly, days = 14) {
+    const out = [];
+    const start = new Date(amsDate(new Date()) + "T12:00:00Z");
+    for (let i = 0; i < days; i++) {
+      const d = new Date(start.getTime() + i * 864e5);
+      const iso = d.toISOString().slice(0, 10);
+      const slot = weekly[d.getUTCDay()];
+      const off = amsOffset(iso);
+      out.push({
+        date: iso,
+        opening_hours: slot ? [{ open: slot[0], close: slot[1], open_full: `${iso}T${slot[0]}:00${off}`, close_full: `${iso}T${slot[1]}:00${off}` }] : [],
+      });
+    }
+    return out;
+  }
+
+  function extraSpace(e) {
+    return {
+      id: e.id, locId: e.locId, name: e.name, wing: e.wing, campus: e.campus, campusId: e.campusId,
+      address: e.address, lat: e.lat, lng: e.lng,
+      img: `${e.img}?w=800&h=450&fit=crop&auto=format&q=75`,
+      url: e.url, linkLabel: "Building page ↗", accessUrl: "", remarks: e.remarks, restricted: false,
+      nowOpen: false, busy: null, avail: null, total: null, hasData: false, pctFree: null,
+      hours: weeklyHours(e.weekly),
+    };
+  }
+
   const EXAM_PERIODS = [
     ["2026-10-12", "2026-10-22"], ["2026-12-07", "2026-12-17"], ["2027-01-18", "2027-01-28"],
     ["2027-03-15", "2027-03-25"], ["2027-05-17", "2027-05-27"], ["2027-06-14", "2027-06-24"],
@@ -83,6 +130,7 @@
         });
       }
     }
+    for (const e of EXTRA_SPACES) out.push(extraSpace(e));
     return out;
   }
 
@@ -415,7 +463,7 @@
 
       $(".map-link", node).onclick = (e) => { e.preventDefault(); focusMap(sp.locId); };
       const info = $(".info-link", node);
-      if (sp.url) info.href = sp.url; else info.remove();
+      if (sp.url) { info.href = sp.url; if (sp.linkLabel) info.textContent = sp.linkLabel; } else info.remove();
 
       grid.append(node);
     }

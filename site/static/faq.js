@@ -9,8 +9,9 @@ window.FAQ = [
     a: `<p>That label is the library's own three-level busyness indicator (the one-to-three icon on the official page). The bar and the seat count come from the exact number of free seats the library reports. The colour is based on the share of seats still free: <b style="color:var(--green)">green</b> means 50% or more, <b style="color:var(--amber)">amber</b> means 20–50% and <b style="color:var(--crimson)">red</b> means under 20%.</p>`
   },
   {
-    q: "Why does the Medical Library AMC show “No live data”?",
-    a: `<p>The library doesn't publish a seat count for that location, so only its opening hours are shown. It's also for medical students and staff only.</p>`
+    q: "Why do some spaces show “No live data”?",
+    a: `<p>The library doesn't publish a seat count for the <b>Medical Library AMC</b>, so only its opening hours are shown. It's also for medical students and staff only.</p>
+        <p><b>PPLE College</b> isn't part of the library's feed at all. It's listed here because it's a good place to study, with its hours taken from the <a href="https://www.uva.nl/en/shared-content/locaties/en/roeterseiland/rec-p--euclides.html" target="_blank" rel="noopener">UvA building page</a>. Floors -1 and 4 are for PPLE students only.</p>`
   },
   {
     q: "Who can use the study spaces? Do I need my card?",
