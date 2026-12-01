@@ -5,6 +5,11 @@ window.FAQ = [
         <p>The numbers are a snapshot, so a seat can be taken between the last update and your arrival. Treat them as a guide.</p>`
   },
   {
+    q: "How does the library count free seats?",
+    a: `<p>The library doesn't say how it measures this. Our guess is that the numbers come from counting devices connected to the wifi access points in each room, which is how some other universities do it, for example <a href="https://information-services.ed.ac.uk/students/study-space/main-library-floor-occupancy-indicator" target="_blank" rel="noopener">Edinburgh</a>. We haven't been able to confirm this for the UvA.</p>
+        <p>If that's how it works, it would explain why the counts tend to look better than reality. A seat held by a bag or a coat counts as free, and people who aren't on the wifi aren't counted at all.</p>`
+  },
+  {
     q: "What do “Quiet”, “Moderately busy” and “Busy” mean?",
     a: `<p>That label is the library's own three-level busyness indicator (the one-to-three icon on the official page). The bar and the seat count come from the exact number of free seats the library reports. The colour is based on the share of seats still free: <b style="color:var(--green)">green</b> means 50% or more, <b style="color:var(--amber)">amber</b> means 20–50% and <b style="color:var(--crimson)">red</b> means under 20%.</p>`
   },
