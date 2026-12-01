@@ -21,7 +21,7 @@
       lat: 52.3644, lng: 4.9141,
       img: "https://cdn.sanity.io/images/0ope76lk/production/224e7dabd5e2151d6cb50abb9b80bfcf0309741f-1920x1280.jpg",
       url: "https://www.uva.nl/en/shared-content/locaties/en/roeterseiland/rec-p--euclides.html",
-      remarks: "Floors -1 and 4 are for PPLE students only. The rest of the building is open to UvA students with a UvA pass. No live seat count for this building.",
+      remarks: "Floors -1 and 4 are for PPLE students only. All other floors are open to everyone. No live seat count for this building.",
       weekly: { 1: ["08:00", "22:00"], 2: ["08:00", "22:00"], 3: ["08:00", "22:00"], 4: ["08:00", "22:00"], 5: ["08:00", "20:00"] },
     },
   ];

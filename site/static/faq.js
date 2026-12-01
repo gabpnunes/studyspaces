@@ -11,7 +11,7 @@ window.FAQ = [
   {
     q: "Why do some spaces show “No live data”?",
     a: `<p>The library doesn't publish a seat count for the <b>Medical Library AMC</b>, so only its opening hours are shown. It's also for medical students and staff only.</p>
-        <p><b>PPLE College</b> isn't part of the library's feed at all. It's listed here because it's a good place to study, with its hours taken from the <a href="https://www.uva.nl/en/shared-content/locaties/en/roeterseiland/rec-p--euclides.html" target="_blank" rel="noopener">UvA building page</a>. Floors -1 and 4 are for PPLE students only.</p>`
+        <p><b>PPLE College</b> isn't part of the library's feed at all. It's listed here because it's a good place to study, with its hours taken from the <a href="https://www.uva.nl/en/shared-content/locaties/en/roeterseiland/rec-p--euclides.html" target="_blank" rel="noopener">UvA building page</a>. Floors -1 and 4 are for PPLE students only, and all other floors are open to everyone.</p>`
   },
   {
     q: "Who can use the study spaces? Do I need my card?",
