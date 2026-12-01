@@ -11,7 +11,7 @@ window.FAQ = [
   },
   {
     q: "What do “Quiet”, “Moderately busy” and “Busy” mean?",
-    a: `<p>That label is the library's own three-level busyness indicator (the one-to-three icon on the official page). The bar and the seat count come from the exact number of free seats the library reports. The colour is based on the share of seats still free: <b style="color:var(--green)">green</b> means 50% or more, <b style="color:var(--amber)">amber</b> means 20–50% and <b style="color:var(--crimson)">red</b> means under 20%. The hourly charts use the same colours, based on the typical share of seats taken in that hour (over 50% amber, over 80% red).</p>`
+    a: `<p>That label is the library's own three-level busyness indicator (the one-to-three icon on the official page). The bar and the seat count come from the exact number of free seats the library reports. The colour is based on the share of seats still free: <b style="color:var(--green)">green</b> means 50% or more, <b style="color:var(--amber)">amber</b> means 20–50% and <b style="color:var(--crimson)">red</b> means under 20%. The hourly charts use the same colours, based on the typical share of seats taken in that hour (over 50% amber, 70% or more red).</p>`
   },
   {
     q: "Why do some spaces show “No live data”?",

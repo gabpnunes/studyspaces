@@ -135,8 +135,8 @@
   }
 
   const level = (sp) => !sp.hasData ? "none" : sp.pctFree >= 50 ? "good" : sp.pctFree >= 20 ? "mid" : "bad";
-  // Same cut-offs as level(): >80% taken = red, >50% = amber.
-  const takenLvl = (pct) => pct > 80 ? "lvl-bad" : pct > 50 ? "lvl-mid" : "lvl-good";
+  // Chart bars: 70%+ taken = red (a guess at where the library shows busy = 3), >50% = amber.
+  const takenLvl = (pct) => pct >= 70 ? "lvl-bad" : pct > 50 ? "lvl-mid" : "lvl-good";
   const BUSY_LABEL = { 1: "Quiet", 2: "Moderately busy", 3: "Busy" };
   const label = (sp) => sp.busy ? BUSY_LABEL[sp.busy] : sp.hasData ? ({ good: "Quiet", mid: "Moderately busy", bad: "Busy" })[level(sp)] : "No live data";
   const displayName = (sp) => sp.wing ? `${sp.name} · ${sp.wing}` : sp.name;
