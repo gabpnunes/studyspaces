@@ -134,7 +134,10 @@
     return out;
   }
 
-  const level = (sp) => !sp.hasData ? "none" : sp.pctFree >= 50 ? "good" : sp.pctFree >= 20 ? "mid" : "bad";
+  // The library's own busy level (1-3) wins; fall back to the share of free seats.
+  const level = (sp) => sp.busy ? ({ 1: "good", 2: "mid", 3: "bad" })[sp.busy] : !sp.hasData ? "none" : sp.pctFree >= 50 ? "good" : sp.pctFree >= 20 ? "mid" : "bad";
+  // Same cut-offs as the free-seat fallback in level(): >80% taken = red, >50% = amber.
+  const takenLvl = (pct) => pct > 80 ? "lvl-bad" : pct > 50 ? "lvl-mid" : "lvl-good";
   const BUSY_LABEL = { 1: "Quiet", 2: "Moderately busy", 3: "Busy" };
   const label = (sp) => sp.busy ? BUSY_LABEL[sp.busy] : sp.hasData ? ({ good: "Quiet", mid: "Moderately busy", bad: "Busy" })[level(sp)] : "No live data";
   const displayName = (sp) => sp.wing ? `${sp.name} · ${sp.wing}` : sp.name;
@@ -307,7 +310,7 @@
     const nowIdx = HOURS.indexOf(amsParts(new Date()).hour);
     $(".mini-label", btn).textContent = "Typical busyness by hour";
     $(".mini-bars", btn).innerHTML = series.map((v, i) => v
-      ? `<i class="${i === nowIdx ? "now" : ""}" style="height:${Math.max(6, v.pct)}%" title="${pad(HOURS[i])}:00 · ${Math.round(v.pct)}% taken"></i>`
+      ? `<i class="${takenLvl(v.pct)}${i === nowIdx ? " now" : ""}" style="height:${Math.max(6, v.pct)}%" title="${pad(HOURS[i])}:00 · ${Math.round(v.pct)}% taken"></i>`
       : `<i class="nodata" title="${pad(HOURS[i])}:00 · no readings yet"></i>`).join("");
     $(".mini-axis", btn).innerHTML = HOURS.map((h, i) => `<span class="${i === nowIdx ? "now" : ""}">${i % 4 === 0 ? pad(h) : ""}</span>`).join("");
     btn.setAttribute("aria-label", `Show hourly busyness for ${displayName(sp)}`);
@@ -347,7 +350,7 @@
     typ.forEach((v, i) => {
       if (!v) return;
       const bw = band - 6, bx = x(i) + 3, top = y(v.pct), h = m.t + ih - top, r = Math.min(4, h, bw / 2);
-      svg += `<path class="bar" data-i="${i}" d="M${bx},${m.t + ih}V${top + r}Q${bx},${top} ${bx + r},${top}H${bx + bw - r}Q${bx + bw},${top} ${bx + bw},${top + r}V${m.t + ih}Z"/>`;
+      svg += `<path class="bar ${takenLvl(v.pct)}" data-i="${i}" d="M${bx},${m.t + ih}V${top + r}Q${bx},${top} ${bx + r},${top}H${bx + bw - r}Q${bx + bw},${top} ${bx + bw},${top + r}V${m.t + ih}Z"/>`;
     });
     const pts = tod.map((v, i) => (v == null ? null : [x(i) + band / 2, y(v)]));
     let d = "", pen = false;
